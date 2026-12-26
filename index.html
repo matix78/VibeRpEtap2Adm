@@ -1,190 +1,67 @@
 <!DOCTYPE html>
 <html lang="pl">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VIBE RP — Rekrutacja Etapu 2</title>
-<style>
-:root{--bg:#101317;--panel:#181d23;--panel2:#1d242c;--line:#303943;--text:#edf1f4;--muted:#9ba6b1;--accent:#8b9cff;--green:#4bc69a;--yellow:#e4b85d;--red:#e47782}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:1120px;margin:auto;padding:34px 22px 64px}
-.hero{padding:30px 32px;border:1px solid var(--line);border-radius:13px;background:#171c22;box-shadow:0 12px 34px #0002}
-.eyebrow{color:#aab8ff;font-weight:750;letter-spacing:.11em;font-size:11px}
-.hero h1{font-size:clamp(28px,4vw,39px);line-height:1.15;letter-spacing:-.035em;margin:10px 0}
-.hero p{color:var(--muted);margin:8px 0 0;max-width:720px}
-.topgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
-.field,.summary,.section,.question,.result{background:var(--panel);border:1px solid var(--line);border-radius:12px}
-.field{padding:14px}
-label{display:block;color:var(--muted);font-size:12px;font-weight:650;margin-bottom:7px}
-input,textarea,select{width:100%;background:#11161c;color:var(--text);border:1px solid #39434e;border-radius:8px;padding:11px 12px;font:inherit;outline:none}
-input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #8b9cff1c}
-textarea{min-height:88px;resize:vertical}
-.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}
-.btn{border:1px solid transparent;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer;background:#7588ed;color:#fff;transition:background .15s,border-color .15s}
-.btn.secondary{background:#252d36;border-color:#3a4652;color:var(--text)}
-.btn.danger{background:#302126;border-color:#57333c;color:#f0b5bc}
-.btn:hover{filter:brightness(1.12)}
-.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:15px;position:sticky;top:8px;z-index:5;box-shadow:0 8px 24px #0003}
-.stat{padding:3px 8px;border-right:1px solid var(--line)}.stat:last-child{border:0}
-.stat small{color:var(--muted);display:block;font-size:12px}.stat strong{font-size:24px;letter-spacing:-.03em}
-.progress{height:5px;background:#303943;border-radius:20px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;width:0;background:#91a1ff;transition:width .2s}
-.section{margin-top:20px;padding:18px}.section h2{margin:0 0 3px;font-size:19px;letter-spacing:-.02em}.section>p{margin:0 0 13px;color:var(--muted);font-size:13px}
-.question{margin:10px 0;padding:15px;background:var(--panel2)}
-.qhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.qtitle{font-weight:680}
-.points{font-size:12px;color:#b9c3d0;white-space:nowrap}
-.answerkey{margin:11px 0;padding:10px 12px;background:#171d24;border:1px solid #303943;border-radius:8px;color:#c5ced8;font-size:13px}
-.answerkey summary{cursor:pointer;color:#b5c0ff;font-weight:650}.answerkey p{margin:8px 0 0}
-.qcontrols{display:grid;grid-template-columns:190px;gap:10px;margin-top:10px}
-.result{margin-top:20px;padding:20px;background:#171d24}.result h2{margin-top:0}.result .big{font-size:29px;font-weight:800;letter-spacing:-.03em}
-.pill{display:inline-block;padding:5px 10px;border-radius:6px;font-weight:750;font-size:12px}
-.good{background:#17372e;color:#79dbb7}.maybe{background:#3a321f;color:#f0ce82}.bad{background:#40252b;color:#f0a3ac}
-.muted,.foot{color:var(--muted)}.foot{margin-top:18px;font-size:12px}
-@media(max-width:720px){.topgrid{grid-template-columns:1fr 1fr}.summary{grid-template-columns:1fr 1fr;position:static}.stat:nth-child(2){border:0}.stat{padding:8px}}
-@media(max-width:480px){.wrap{padding:15px 11px 38px}.hero{padding:21px}.topgrid{grid-template-columns:1fr}.summary{grid-template-columns:1fr 1fr}.qhead{display:block}.points{display:block;margin-top:4px}}
-@media print{body{background:white;color:#111}.hero,.field,.summary,.section,.question,.result{background:white;color:#111;border:1px solid #bbb;box-shadow:none}.muted,label,.section>p{color:#444}.toolbar,.answerkey summary{display:none}textarea,input,select{color:#111;background:white;border:1px solid #aaa}.summary{position:static}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIBE RP — Rekrutacja Etapu 2</title>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-<div class="wrap">
-<header class="hero">
-  <div class="eyebrow">VIBE RP 🌴 • PANEL REKRUTERA</div>
-  <h1>Rekrutacja — Etap 2</h1>
-  <p>Wpisz dane kandydata, przeprowadź pytania i przyznaj od 0 do 3 punktów za każdą odpowiedź. Maksymalny wynik: 114 pkt.</p>
-</header>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">VIBE RP 🌴 • PANEL REKRUTERA</div>
+      <h1>Rekrutacja — Etap 2</h1>
+      <p>Wpisz dane kandydata, przeprowadź pytania i przyznaj od 0 do 3 punktów za każdą odpowiedź. Maksymalny wynik:
+        114 pkt.</p>
+    </header>
 
-<div class="topgrid">
-  <div class="field"><label for="candidate">Nick / imię kandydata</label><input id="candidate" placeholder="Wpisz nick..."></div>
-  <div class="field"><label for="recruiter">Rekruter</label><input id="recruiter" placeholder="Twój nick..."></div>
-  <div class="field"><label for="date">Data rekrutacji</label><input id="date" type="date"></div>
-  <div class="field" style="grid-column:1/-1"><label for="note">Notatka rekrutera (opcjonalnie)</label><textarea id="note" placeholder="Np. Dobra znajomość pojęć, warto jeszcze poćwiczyć sytuacje administracyjne..."></textarea></div>
-</div>
+    <div class="topgrid">
+      <div class="field"><label for="candidate">ID z discorda kandydata</label><input id="candidate"
+          placeholder="Wpisz ID..." type="number" min="0"></div>
+      <div class="field"><label for="recruiter">ID z discorda rekrutera</label><input id="recruiter"
+          placeholder="Twój ID..." type="number" min="0"></div>
+      <div class="field"><label for="date">Data rekrutacji</label><input id="date" type="date"></div>
+      <div class="field" style="grid-column:1/-1"><label for="note">Notatka rekrutera (opcjonalnie)</label><textarea
+          id="note" placeholder="Np. Dobra znajomość pojęć, warto jeszcze poćwiczyć sytuacje administracyjne..."
+          style="resize: none;"></textarea></div>
+    </div>
 
-<div class="summary">
-  <div class="stat"><small>Zdobyte punkty</small><strong id="score">0</strong><small>z 114 pkt</small></div>
-  <div class="stat"><small>Procent</small><strong id="percent">0%</strong><div class="progress"><span id="bar"></span></div></div>
-  <div class="stat"><small>Ocenione pytania</small><strong id="done">0 / 38</strong></div>
-  <div class="stat"><small>Proponowany wynik</small><strong id="status" style="font-size:17px">W trakcie</strong></div>
-</div>
+    <div class="summary">
+      <div class="stat"><small>Zdobyte punkty</small><strong id="score">0</strong><small>z 114 pkt</small></div>
+      <div class="stat"><small>Procent</small><strong id="percent">0%</strong>
+        <div class="progress"><span id="bar"></span></div>
+      </div>
+      <div class="stat"><small>Ocenione pytania</small><strong id="done">0 / 38</strong></div>
+      <div class="stat"><small>Proponowany wynik</small><strong id="status" style="font-size:17px">W trakcie</strong>
+      </div>
+    </div>
 
-<div class="toolbar">
-  <button class="btn" onclick="showResult()">Podsumuj rekrutację</button>
-  <button class="btn secondary" onclick="copyResult()">Kopiuj wynik</button>
-  <button class="btn secondary" onclick="window.print()">Drukuj / Zapisz PDF</button>
-  <button class="btn danger" onclick="resetForm()">Wyczyść formularz</button>
-</div>
+    <div id="questions"></div>
+    <div class="result" id="result" aria-live="polite">
+      <h2>Podsumowanie</h2>
+      <p class="muted">Wynik i proponowana ranga pojawią się tutaj po kliknięciu „Podsumuj rekrutację”.</p>
+    </div>
+    <div class="toolbar bottom-toolbar">
+      <button class="btn" onclick="showResult()">Podsumuj rekrutację</button>
 
-<div id="questions"></div>
-<div class="result" id="result" aria-live="polite">
-  <h2>Podsumowanie</h2>
-  <p class="muted">Wynik i proponowana ranga pojawią się tutaj po kliknięciu „Podsumuj rekrutację”.</p>
-</div>
-<p class="foot">Panel działa lokalnie w przeglądarce. Odpowiedzi kandydata nie są automatycznie oceniane — rekruter przyznaje punkty ręcznie.</p>
-</div>
-<script>
-const groups = [
-{title:"Znajomość skrótów 📋",desc:"12 pytań • maksymalnie 36 pkt",items:[
-["Co oznacza skrót RP?","Role Play – realistyczne odgrywanie swojej postaci."],
-["Co oznacza skrót IC?","In Character – wszystko, co dzieje się z perspektywy postaci."],
-["Co oznacza skrót OOC?","Out Of Character – informacje spoza świata gry."],
-["Co oznacza skrót CB?","Cop Baiting – prowokowanie policji bez sensu RP."],
-["Co oznacza skrót CL?","Combat Log – wyjście z gry podczas akcji RP."],
-["Co oznacza skrót MG?","Metagaming – wykorzystywanie informacji zdobytych poza grą."],
-["Co oznacza skrót CK?","Character Kill – trwałe uśmiercenie postaci zgodnie z regulaminem."],
-["Co oznacza skrót BH?","Bunny Hop – skakanie w celu szybszego poruszania się."],
-["Co oznacza skrót FRP?","Fail Role Play – nierealistyczne odgrywanie postaci."],
-["Co oznacza skrót RDM?","Random Death Match – zabijanie bez powodu RP."],
-["Co oznacza skrót VDM?","Vehicle Death Match – rozjeżdżanie pojazdem bez powodu RP."],
-["Co oznacza skrót PG?","PowerGaming – wymuszanie akcji na drugim graczu bez możliwości reakcji."]
-]},
-{title:"Znajomość regulaminu 📜",desc:"6 pytań • maksymalnie 18 pkt",items:[
-["Czy medyk może przebywać na remizie strażackiej?","Nie. Medyk powinien znajdować się głównie w szpitalu lub wykonywać swoje obowiązki służbowe."],
-["Gdzie znajdują się Green Zone? Wymień przynajmniej trzy miejsca.","W miejscach wskazanych w regulaminie serwera, np. szpital, komisariat i urząd."],
-["Czy można posiadać nierealistyczne skiny, np. wiewiórkę?","Nie. Dozwolone są wyłącznie realistyczne skiny."],
-["Jaka jest kara za FRP?","Według obowiązującego taryfikatora serwera."],
-["Jaka jest kara za RDM na Green Zone?","Według obowiązującego taryfikatora serwera — od 6 do 15 dni."],
-["Jaka jest kara za VDM?","Według obowiązującego taryfikatora serwera."]
-]},
-{title:"Sytuacje administracyjne 🚨",desc:"20 pytań • maksymalnie 60 pkt",items:[
-["Co zrobisz, gdy administrator nadużywa permisji?","Zbiorę dowody, np. nagrania lub screeny, i zgłoszę sprawę wyższej administracji lub Zarządowi Głównemu."],
-["Co zrobisz, gdy na serwerze znajduje się cheater latający autem i nie widzisz jego rejestracji?","Spróbuję ustalić jego nick za pomocą dostępnych narzędzi administracyjnych. Po znalezieniu gracza i potwierdzeniu sytuacji ukarzę go zgodnie z taryfikatorem."],
-["Co zrobisz, gdy gracz obraża innego gracza lub administratora na Robloxie?","Upomnę go. Jeżeli będzie kontynuował, ukarzę go zgodnie z obowiązującym taryfikatorem."],
-["Co zrobisz, gdy zauważysz osobę planującą zrobić „nuka” na Discordzie?","Zbiorę jak najszybciej dowody i powiadomię Zarząd Główny o zaistniałej sytuacji."],
-["Czy administrator może wykorzystywać swoje uprawnienia do prywatnych celów?","Nie. Administrator nie może wykorzystywać swoich uprawnień dla własnych korzyści."],
-["Co zrobisz, gdy przypadkowo ukarzesz niewłaściwego gracza?","Niezwłocznie przeproszę, cofnę karę, jeśli mam taką możliwość, oraz zgłoszę sytuację wyższej administracji."],
-["Co zrobisz, gdy gracz zgłosi błąd serwera?","Sprawdzę zgłoszenie, zbiorę informacje i przekażę je Zarządowi Głównemu."],
-["Czy administrator powinien brać udział w kłótniach z graczami?","Nie. Administrator powinien zachować kulturę, spokój i profesjonalizm."],
-["Czy administrator może karać gracza bez dowodów?","Nie. Kara powinna być oparta na odpowiednich dowodach."],
-["Gracz zgłasza RDM, ale nie posiada żadnych dowodów. Co robisz?","Sprawdzam dostępne informacje. Jeżeli nie ma podstaw ani dowodów do ukarania gracza, nie nakładam kary."],
-["Twój znajomy złamał regulamin. Czy możesz potraktować go łagodniej?","Nie. Każdy gracz powinien być traktowany tak samo."],
-["Dwóch graczy zaczyna się kłócić i wzajemnie obrażać. Co robisz?","Próbuję uspokoić sytuację, sprawdzam dowody i podejmuję odpowiednie działania wobec osób, które złamały regulamin."],
-["Inny administrator każe ci ukarać gracza, ale nie widziałeś sytuacji i nie masz dowodów. Co robisz?","Proszę o przedstawienie dowodów lub sam sprawdzam sytuację. Nie nakładam kary bez podstaw."],
-["Gracz próbuje przekupić administratora, aby uniknąć kary. Co robisz?","Odmawiam, zabezpieczam dowody i zgłaszam sytuację wyższej administracji."],
-["Podczas wykonywania obowiązków administracyjnych gracz zaczyna cię obrażać. Co robisz?","Zachowuję spokój, nie wdaję się w kłótnię i podejmuję odpowiednie działania zgodnie z regulaminem."],
-["Zauważasz administratora, który faworyzuje swoich znajomych. Co robisz?","Zbieram dowody i przekazuję je opiekunowi administracji lub Zarządowi Głównemu."],
-["Gracz opuszcza grę podczas trwającej akcji RP. Co robisz?","Sprawdzam, czy doszło do Combat Logu, zabezpieczam dowody i nakładam odpowiednią karę zgodnie z taryfikatorem."],
-["Gracz twierdzi, że nie znał regulaminu. Czy jest to powód do anulowania kary?","Nie. Nieznajomość regulaminu nie zwalnia z obowiązku jego przestrzegania."],
-["Administrator przez pomyłkę daje graczowi zbyt wysoką karę. Co powinien zrobić?","Powinien poprawić lub cofnąć błędną karę oraz poinformować odpowiednią osobę z administracji."],
-["Gracz celowo przeszkadza administracji podczas wykonywania obowiązków. Co robisz?","Zbieram dowody, wydaję polecenie zaprzestania przeszkadzania, a jeżeli gracz nadal łamie zasady — nakładam odpowiednią karę."]
-]}
-];
-let questionIndex=0;
-const root=document.getElementById("questions");
-groups.forEach((g,gi)=>{
- const section=document.createElement("section");section.className="section";
- section.innerHTML=`<h2>${g.title}</h2><p>${g.desc}</p>`;
- g.items.forEach((item,qi)=>{
-  const id=questionIndex++;
-  const card=document.createElement("article");card.className="question";
-  card.innerHTML=`<div class="qhead"><div class="qtitle">${id+1}. ${item[0]}</div><span class="points">Maks. 3 pkt</span></div>
-  <details class="answerkey"><summary>Pokaż przykładową odpowiedź</summary><p>${item[1]}</p></details>
-  <div class="qcontrols"><div><label for="points${id}">Przyznane punkty</label><select id="points${id}" class="points-select"><option value="">Nie oceniono</option><option value="0">0 pkt</option><option value="1">1 pkt</option><option value="2">2 pkt</option><option value="3">3 pkt</option></select></div></div>`;
-  section.appendChild(card);
- });root.appendChild(section);
-});
-document.querySelectorAll(".points-select").forEach(el=>el.addEventListener("change",update));
-function getScore(){let total=0,done=0;document.querySelectorAll(".points-select").forEach(s=>{if(s.value!==""){total+=Number(s.value);done++}});return{total,done}}
-function getDecision(score){
- if(score>=103)return{status:"Zaliczone – bardzo dobry wynik",rank:"<@&1551998361434066995>",cls:"good",emoji:"🟣"};
- if(score>=90)return{status:"Zaliczone",rank:"<@&1551998361434066995>",cls:"good",emoji:"🟢"};
- if(score>=75)return{status:"Do decyzji rekrutera",rank:"<@&1525357026308263956>",cls:"maybe",emoji:"🟡"};
- return{status:"Niezaliczone",rank:"<@&1369000227821977670>",cls:"bad",emoji:"🔴"};
-}
-function update(){const s=getScore(),p=Math.round(s.total/114*100);document.getElementById("score").textContent=s.total;document.getElementById("percent").textContent=p+"%";document.getElementById("done").textContent=s.done+" / 38";document.getElementById("bar").style.width=p+"%";document.getElementById("status").textContent=s.done===38?getDecision(s.total).status:"W trakcie";}
-function showResult(){
- const s=getScore(),name=document.getElementById("candidate").value.trim()||"Nie podano",recruiter=document.getElementById("recruiter").value.trim()||"Nie podano",date=document.getElementById("date").value||"Nie podano",note=document.getElementById("note").value.trim();
- const d=getDecision(s.total),complete=s.done===38;
- document.getElementById("result").innerHTML=`<h2>Wynik rekrutacji</h2><div class="big">${s.total} / 114 pkt (${Math.round(s.total/114*100)}%)</div><p><span class="pill ${d.cls}">${complete?d.status:"Wynik wstępny — oceniono "+s.done+"/38 pytań"}</span></p><p><b>Kandydat:</b> ${escapeHtml(name)}<br><b>Rekruter:</b> ${escapeHtml(recruiter)}<br><b>Data:</b> ${escapeHtml(date)}</p><p><b>Proponowana ranga:</b> ${d.rank}</p>${note?`<p><b>Notatka:</b> ${escapeHtml(note)}</p>`:"<p class='muted'>Nie dodano notatki — możesz ją zostawić pustą.</p>"}<p class="muted">${s.total>=103?"103–114 pkt: zaliczone — bardzo dobry wynik.":s.total>=90?"90–102 pkt: zaliczone.":s.total>=75?"75–89 pkt: do decyzji rekrutera.":"0–74 pkt: niezaliczone."} ${complete?"":"Uzupełnij ocenę wszystkich pytań, aby zamknąć rekrutację."}</p>`;
- document.getElementById("result").scrollIntoView({behavior:"smooth",block:"center"});
-}
+      <button class="btn secondary" id="copyBtn" onclick="copyResult()" disabled>
+        Kopiuj wynik
+      </button>
 
-function escapeHtml(v){return v.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function copyResult(){
- const s=getScore(),d=getDecision(s.total);
- const recruiter=document.getElementById("recruiter").value.trim()||"—";
- const candidate=document.getElementById("candidate").value.trim()||"—";
- const note=document.getElementById("note").value.trim();
- const resultText=`Wyniki Etapu 2 🥈
-Kto Rekrutował: ${recruiter}
-Komu Zdawał: ${candidate}
-Ile posiadał/a: Punktów: ||${s.total}||
+      <button class="btn secondary" onclick="window.print()">Drukuj / Zapisz PDF</button>
 
-Zdał/a: || ${d.emoji}  ${d.status}||
+      <button class="btn danger" onclick="resetForm()">Wyczyść formularz</button>
+    </div>
 
-${note?`Notatka:
-${note}
+    <div id="validationMessage" class="validation-message"></div>
 
-`:''}---------------------------------------------
-• 103-114 pkt    🟣  Zaliczone – bardzo dobry wynik
-• 90–102 pkt    🟢  Zaliczone
-• 75–89 pkt    🟡 Do decyzji rekrutera
-• 0–74 pkt    🔴 Niezaliczone`;
- navigator.clipboard.writeText(resultText).then(()=>alert("Szablon wyników skopiowany — możesz wkleić go na kanał Discorda.")).catch(()=>alert("Nie udało się skopiować. Spróbuj w innej przeglądarce."));
-}
-
-function resetForm(){if(!confirm("Na pewno wyczyścić wszystkie odpowiedzi i oceny?"))return;document.querySelectorAll("textarea,input").forEach(e=>e.value="");document.querySelectorAll(".points-select").forEach(e=>e.value="");document.getElementById("result").innerHTML='<h2>Podsumowanie</h2><p class="muted">Wynik i proponowana ranga pojawią się tutaj po kliknięciu „Podsumuj rekrutację”.</p>';update();}
-document.getElementById("date").value=new Date().toISOString().slice(0,10);
-update();
-</script>
+    <p id="validationMessage" class="validation-message"></p>
+    <p class="foot">Panel działa lokalnie w przeglądarce. Odpowiedzi kandydata nie są automatycznie oceniane — rekruter
+      przyznaje punkty ręcznie.</p>
+  </div>
+  <script src="script.js"></script>
 </body>
+
 </html>
