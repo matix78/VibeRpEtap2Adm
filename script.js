@@ -177,7 +177,7 @@ function copyResult() {
     const resultText = `Wyniki Etapu 2 🥈
 Kto Rekrutował: <@${recruiter}>
 Komu Zdawał: <@${candidate}>
-Ile posiadał/a: Punktów: ||${s.total}||
+Ile posiadał/a Punktów: ||${s.total}||
 
 Zdał/a: || ${d.emoji} ${d.status}||
 
@@ -191,7 +191,7 @@ ${note}
 • 0–74 pkt 🔴 Niezaliczone`;
 
     navigator.clipboard.writeText(resultText)
-        .then(() => alert("Wynik skopiowany!"))
+        .then(() => alert("Wynik skopiowany do schowka!"))
         .catch(() => alert("Nie udało się skopiować."));
 }
 
