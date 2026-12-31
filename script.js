@@ -235,3 +235,293 @@ document.querySelectorAll(".points-select").forEach((select, index) => {
         document.getElementById("copyBtn").disabled = true;
     });
 });
+
+// SYLWESTROWE FAJERWERKI 🎆
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+let w, h;
+let rockets = [];
+let fireworkParticles = [];
+
+function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize", resize);
+resize();
+
+function launch() {
+    rockets.push({
+        x: Math.random() * w,
+        y: h,
+        target: Math.random() * h * 0.55 + 50,
+        speed: 5 + Math.random() * 3,
+        color: ["#ffd166", "#ff8c69", "#a99bff", "#ffffff"][Math.floor(Math.random() * 4)]
+    });
+}
+
+function explode(x, y, color) {
+    for (let i = 0; i < 65; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 5 + 1;
+
+        fireworkParticles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 1,
+            color
+        });
+    }
+}
+
+function animate() {
+    ctx.clearRect(0, 0, w, h);
+
+    rockets.forEach((r, i) => {
+        r.y -= r.speed;
+
+        ctx.fillStyle = r.color;
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, 2, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (r.y <= r.target) {
+            explode(r.x, r.y, r.color);
+            rockets.splice(i, 1);
+        }
+    });
+
+    fireworkParticles.forEach((p, i) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.035;
+        p.vx *= 0.99;
+        p.life -= 0.012;
+
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (p.life <= 0) fireworkParticles.splice(i, 1);
+    });
+
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(animate);
+}
+
+setInterval(launch, 250);
+animate();
+
+/* =================================
+   VIBE RP PREMIUM EDITION
+================================= */
+
+// ZEGAR NA ŻYWO
+
+function updateLiveClock() {
+    const now = new Date();
+
+    const clock = document.getElementById("liveClock");
+    const date = document.getElementById("liveDate");
+
+    if (clock) {
+        clock.textContent = now.toLocaleTimeString("pl-PL");
+    }
+
+    if (date) {
+        date.textContent = now.toLocaleDateString("pl-PL");
+    }
+}
+
+updateLiveClock();
+setInterval(updateLiveClock, 1000);
+
+
+// POWIADOMIENIA
+
+function vibeToast(title, message) {
+    const container = document.getElementById("toastContainer");
+    if (!container) return;
+
+    const toast = document.createElement("div");
+    toast.className = "vibe-toast";
+
+    const heading = document.createElement("strong");
+    heading.textContent = "✦ " + title;
+
+    const content = document.createElement("span");
+    content.textContent = message;
+
+    toast.append(heading, content);
+    container.appendChild(toast);
+
+    setTimeout(() => {
+        toast.classList.add("hide");
+        setTimeout(() => toast.remove(), 350);
+    }, 3000);
+}
+
+
+// OBSŁUGA PRZYCISKÓW
+
+document.querySelectorAll(".btn").forEach(button => {
+    button.addEventListener("click", () => {
+        const name = button.textContent.trim();
+
+        if (name.includes("Podsumuj")) {
+            vibeToast("Rekrutacja", "Przygotowywanie podsumowania...");
+        }
+
+        if (name.includes("Kopiuj")) {
+            vibeToast("Schowek", "Próba skopiowania wyniku...");
+        }
+
+        if (name.includes("Wyczyść")) {
+            vibeToast("Formularz", "Formularz został wyczyszczony.");
+        }
+
+        if (name.includes("Drukuj")) {
+            vibeToast("Drukowanie", "Przygotowywanie dokumentu...");
+        }
+    });
+});
+
+
+// ANIMOWANE NALICZANIE PUNKTÓW
+
+const scoreElement = document.getElementById("score");
+
+if (scoreElement) {
+    let displayedScore = Number(scoreElement.textContent) || 0;
+    let animationRunning = false;
+
+    const scoreObserver = new MutationObserver(() => {
+        if (animationRunning) return;
+
+        const target = Number(scoreElement.textContent) || 0;
+
+        if (target === displayedScore) return;
+
+        animationRunning = true;
+
+        const start = displayedScore;
+        const difference = target - start;
+        const duration = 450;
+        const startTime = performance.now();
+
+        function countFrame(time) {
+            const progress = Math.min(
+                (time - startTime) / duration,
+                1
+            );
+
+            const eased = 1 - Math.pow(1 - progress, 3);
+
+            displayedScore = Math.round(
+                start + difference * eased
+            );
+
+            scoreElement.textContent = displayedScore;
+
+            if (progress < 1) {
+                requestAnimationFrame(countFrame);
+            } else {
+                displayedScore = target;
+                scoreElement.textContent = target;
+
+                scoreElement.classList.add("score-pop");
+
+                setTimeout(() => {
+                    scoreElement.classList.remove("score-pop");
+                }, 250);
+
+                animationRunning = false;
+            }
+        }
+
+        requestAnimationFrame(countFrame);
+    });
+
+    scoreObserver.observe(scoreElement, {
+        childList: true,
+        characterData: true,
+        subtree: true
+    });
+}
+
+
+// ZŁOTE DROBINY W TLE
+
+const particleCanvas = document.getElementById("particles");
+const particleCtx = particleCanvas?.getContext("2d");
+
+let particles = [];
+
+function resizeParticleCanvas() {
+    if (!particleCanvas) return;
+
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+
+    particleCanvas.width = window.innerWidth * ratio;
+    particleCanvas.height = window.innerHeight * ratio;
+
+    particleCanvas.style.width = window.innerWidth + "px";
+    particleCanvas.style.height = window.innerHeight + "px";
+
+    particleCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
+}
+
+resizeParticleCanvas();
+window.addEventListener("resize", resizeParticleCanvas);
+
+for (let i = 0; i < 65; i++) {
+    particles.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        size: Math.random() * 2 + 0.5,
+        speed: Math.random() * 0.45 + 0.15,
+        alpha: Math.random() * 0.6 + 0.2
+    });
+}
+
+function animateParticles() {
+    if (!particleCtx) return;
+
+    particleCtx.clearRect(
+        0, 0,
+        window.innerWidth,
+        window.innerHeight
+    );
+
+    particles.forEach(p => {
+        p.y -= p.speed;
+        p.x += Math.sin(p.y * 0.01) * 0.25;
+
+        if (p.y < -10) {
+            p.y = window.innerHeight + 10;
+            p.x = Math.random() * window.innerWidth;
+        }
+
+        particleCtx.globalAlpha = p.alpha;
+        particleCtx.fillStyle = "#e6c477";
+        particleCtx.shadowBlur = 10;
+        particleCtx.shadowColor = "#e6c477";
+
+        particleCtx.beginPath();
+        particleCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        particleCtx.fill();
+    });
+
+    particleCtx.globalAlpha = 1;
+    particleCtx.shadowBlur = 0;
+
+    requestAnimationFrame(animateParticles);
+}
+
+animateParticles();
